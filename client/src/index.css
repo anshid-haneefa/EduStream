@@ -291,6 +291,64 @@
     display: none;
   }
 
+  /* Accessibility - Focus States */
+  *:focus-visible {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 2px;
+    border-radius: 0.25rem;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  [role="button"]:focus-visible {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 2px;
+  }
+
+  /* Typography Hierarchy */
+  .hero-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .body-text {
+    font-family: var(--font-body);
+    line-height: 1.6;
+  }
+
+  /* Category Color Coding */
+  .category-programming {
+    --category-color: 210 100% 60%;
+  }
+
+  .category-business {
+    --category-color: 142 76% 45%;
+  }
+
+  .category-design {
+    --category-color: 280 100% 70%;
+  }
+
+  .category-science {
+    --category-color: 0 100% 60%;
+  }
+
+  .category-languages {
+    --category-color: 45 100% 60%;
+  }
+
+  .category-math {
+    --category-color: 260 100% 65%;
+  }
+
   .hover-elevate:not(.no-default-hover-elevate),
   .active-elevate:not(.no-default-active-elevate),
   .hover-elevate-2:not(.no-default-hover-elevate),

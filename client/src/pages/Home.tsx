@@ -1,7 +1,10 @@
 import Header from "@/components/Header";
 import HeroBillboard from "@/components/HeroBillboard";
-import ContentRow from "@/components/ContentRow";
-import CategoryGrid from "@/components/CategoryGrid";
+import CategoryNavBar from "@/components/CategoryNavBar";
+import SearchInterface from "@/components/SearchInterface";
+import PersonalizedDashboard from "@/components/PersonalizedDashboard";
+import LearningPath from "@/components/LearningPath";
+import MobileNavigation from "@/components/MobileNavigation";
 import heroImage from '@assets/stock_images/student_learning_onl_1b0d7757.jpg';
 import img1 from '@assets/stock_images/modern_office_worksp_5b8ef277.jpg';
 import img2 from '@assets/stock_images/professional_busines_a06c76db.jpg';
@@ -17,6 +20,8 @@ export default function Home() {
       duration: "12h 45m",
       difficulty: "Intermediate" as const,
       progress: 35,
+      instructor: "Sarah Johnson",
+      rating: 4.8,
     },
     {
       id: "2",
@@ -25,6 +30,8 @@ export default function Home() {
       duration: "10h 20m",
       difficulty: "Advanced" as const,
       progress: 60,
+      instructor: "Mike Chen",
+      rating: 4.9,
     },
     {
       id: "3",
@@ -33,6 +40,8 @@ export default function Home() {
       duration: "15h 30m",
       difficulty: "Advanced" as const,
       progress: 20,
+      instructor: "Dr. Lisa Wong",
+      rating: 4.7,
     },
     {
       id: "4",
@@ -41,16 +50,20 @@ export default function Home() {
       duration: "8h 15m",
       difficulty: "Beginner" as const,
       progress: 75,
+      instructor: "Alex Rivera",
+      rating: 4.6,
     },
   ];
 
-  const popularCourses = [
+  const recommendedCourses = [
     {
       id: "5",
       title: "Python for Data Science",
       thumbnail: img3,
       duration: "14h 30m",
       difficulty: "Intermediate" as const,
+      instructor: "Dr. Emily Zhang",
+      rating: 4.9,
     },
     {
       id: "6",
@@ -58,6 +71,8 @@ export default function Home() {
       thumbnail: img2,
       duration: "9h 45m",
       difficulty: "Beginner" as const,
+      instructor: "James Wilson",
+      rating: 4.7,
     },
     {
       id: "7",
@@ -65,6 +80,8 @@ export default function Home() {
       thumbnail: img1,
       duration: "20h 15m",
       difficulty: "Advanced" as const,
+      instructor: "Dr. Robert Kim",
+      rating: 4.8,
     },
     {
       id: "8",
@@ -72,16 +89,20 @@ export default function Home() {
       thumbnail: img4,
       duration: "7h 30m",
       difficulty: "Beginner" as const,
+      instructor: "Sofia Martinez",
+      rating: 4.6,
     },
   ];
 
-  const trendingNow = [
+  const trendingCourses = [
     {
       id: "9",
       title: "Web3 & Blockchain Basics",
       thumbnail: img1,
       duration: "11h 20m",
       difficulty: "Intermediate" as const,
+      instructor: "Chris Anderson",
+      rating: 4.7,
     },
     {
       id: "10",
@@ -89,6 +110,8 @@ export default function Home() {
       thumbnail: img2,
       duration: "5h 40m",
       difficulty: "Beginner" as const,
+      instructor: "Maria Garcia",
+      rating: 4.8,
     },
     {
       id: "11",
@@ -96,6 +119,8 @@ export default function Home() {
       thumbnail: img3,
       duration: "13h 50m",
       difficulty: "Advanced" as const,
+      instructor: "Dr. David Lee",
+      rating: 4.5,
     },
     {
       id: "12",
@@ -103,11 +128,83 @@ export default function Home() {
       thumbnail: img4,
       duration: "16h 25m",
       difficulty: "Intermediate" as const,
+      instructor: "Anna Kowalski",
+      rating: 4.9,
+    },
+  ];
+
+  const newCourses = [
+    {
+      id: "13",
+      title: "AI Prompt Engineering",
+      thumbnail: img1,
+      duration: "6h 15m",
+      difficulty: "Beginner" as const,
+      instructor: "Tom Harris",
+      rating: 4.8,
+    },
+    {
+      id: "14",
+      title: "Sustainable Business Practices",
+      thumbnail: img2,
+      duration: "8h 30m",
+      difficulty: "Intermediate" as const,
+      instructor: "Rachel Green",
+      rating: 4.7,
+    },
+    {
+      id: "15",
+      title: "Neuroscience Fundamentals",
+      thumbnail: img3,
+      duration: "12h 45m",
+      difficulty: "Advanced" as const,
+      instructor: "Dr. John Smith",
+      rating: 4.9,
+    },
+    {
+      id: "16",
+      title: "Motion Graphics Design",
+      thumbnail: img4,
+      duration: "9h 20m",
+      difficulty: "Intermediate" as const,
+      instructor: "Laura Chen",
+      rating: 4.6,
+    },
+  ];
+
+  const learningPathCourses = [
+    {
+      id: "lp1",
+      title: "JavaScript Fundamentals",
+      thumbnail: img1,
+      status: "completed" as const,
+      duration: "8h 30m",
+    },
+    {
+      id: "lp2",
+      title: "React Essentials",
+      thumbnail: img2,
+      status: "in-progress" as const,
+      duration: "12h 45m",
+    },
+    {
+      id: "lp3",
+      title: "Advanced React Patterns",
+      thumbnail: img3,
+      status: "locked" as const,
+      duration: "10h 20m",
+    },
+    {
+      id: "lp4",
+      title: "Full-Stack Project",
+      thumbnail: img4,
+      status: "locked" as const,
+      duration: "15h 15m",
     },
   ];
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background pb-20 md:pb-0">
       <Header />
       
       <HeroBillboard
@@ -120,12 +217,27 @@ export default function Home() {
         backgroundImage={heroImage}
       />
 
-      <div className="space-y-12 py-12">
-        <ContentRow title="Continue Watching" courses={continueWatching} />
-        <ContentRow title="Popular Courses" courses={popularCourses} />
-        <CategoryGrid />
-        <ContentRow title="Trending Now" courses={trendingNow} />
+      <CategoryNavBar />
+
+      <div className="px-4 md:px-8 lg:px-12 py-8">
+        <SearchInterface />
       </div>
+
+      <PersonalizedDashboard
+        continueWatching={continueWatching}
+        recommended={recommendedCourses}
+        trending={trendingCourses}
+        newCourses={newCourses}
+        completedCourse="Python Basics"
+      />
+
+      <LearningPath
+        title="Full-Stack Developer Path"
+        description="Master the complete web development stack from frontend to backend"
+        courses={learningPathCourses}
+        completedCount={1}
+        totalCount={4}
+      />
 
       <footer className="mt-20 border-t border-border py-12 px-4 md:px-8 lg:px-12">
         <div className="max-w-7xl mx-auto">
@@ -167,6 +279,8 @@ export default function Home() {
           </div>
         </div>
       </footer>
+
+      <MobileNavigation />
     </div>
   );
 }
